@@ -220,7 +220,7 @@ section[id]{scroll-margin-top:132px}
 .crumbs{font-size:14px;color:#5F6B66;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .crumbs button{background:none;border:0;padding:10px 0;cursor:pointer;font-size:14px;color:#5F6B66}
 .crumbs button:hover{color:#7E5D12;text-decoration:underline;text-underline-offset:4px}
-.crumbs .sep{color:#A3ADA8;font-size:16px;line-height:1}
+.crumbs .sep{color:#A3ADA8;display:inline-flex;align-items:center}
 .drawer{animation:drawerin .32s cubic-bezier(.2,.7,.2,1) both}
 @keyframes drawerin{from{transform:translateX(-100%)}to{transform:none}}
 [dir="ltr"] .drawer{animation-name:drawerin-ltr}
@@ -395,11 +395,11 @@ footer .wrap{padding-bottom:88px !important}
 </div>
 </sc-if>
 <div class="heronav" style="position: absolute; bottom: 28px; inset-inline-start: 40px; display: flex; align-items: center; gap: 6px">
-<button sc-camel-on-click="{{prevSlide}}" aria-label="الصورة السابقة" class="round" style="width: 44px; height: 44px; border: 1px solid rgba(232, 203, 134, 0.35); background: rgba(8, 35, 29, 0.8); color: #FFFFFF; cursor: pointer; font-size: 20px">›</button>
+<button sc-camel-on-click="{{prevSlide}}" aria-label="الصورة السابقة" class="round" style="width: 44px; height: 44px; border: 1px solid rgba(232, 203, 134, 0.35); background: rgba(8, 35, 29, 0.8); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
 <sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
 <button sc-camel-on-click="{{d.pick}}" aria-label="{{d.label}}" style="width: 36px; height: 44px; background: none; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center"><span style="display: block; width: {{d.w}}; height: 4px; border-radius: 2px; background: {{d.c}}; transition: width .3s"></span></button>
 </sc-for>
-<button sc-camel-on-click="{{nextSlide}}" aria-label="الصورة التالية" class="round" style="width: 44px; height: 44px; border: 1px solid rgba(232, 203, 134, 0.35); background: rgba(8, 35, 29, 0.8); color: #FFFFFF; cursor: pointer; font-size: 20px">‹</button>
+<button sc-camel-on-click="{{nextSlide}}" aria-label="الصورة التالية" class="round" style="width: 44px; height: 44px; border: 1px solid rgba(232, 203, 134, 0.35); background: rgba(8, 35, 29, 0.8); color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
 </div>
 </div>
 <aside class="board" aria-label="لوحة أسعار الذهب" style="flex: 1 1 360px; position: relative; overflow: hidden; background: #08231D; padding: 44px 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
@@ -581,7 +581,7 @@ footer .wrap{padding-bottom:88px !important}
 <!-- ================= المتجر ================= -->
 <sc-if value="{{isShop}}" hint-placeholder-val="{{false}}">
 <section class="wrap sec" style="max-width: 1320px; margin: 0 auto; padding: 32px 32px 96px">
-<nav aria-label="مسار التصفح" class="crumbs"><button sc-camel-on-click="{{goHome}}">الرئيسية</button><span class="sep" aria-hidden="true">‹</span><span aria-current="page">{{shopTitle}}</span></nav>
+<nav aria-label="مسار التصفح" class="crumbs"><button sc-camel-on-click="{{goHome}}">الرئيسية</button><span class="sep" aria-hidden="true"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M15 5l-7 7 7 7"></path></svg></span><span aria-current="page">{{shopTitle}}</span></nav>
 <h1 style="margin: 4px 0 32px; font-size: 48px; font-weight: 800; line-height: 1.25">{{shopTitle}}</h1>
 <div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start">
 <aside class="filters" style="flex: 1 1 220px; max-width: 270px; display: flex; flex-direction: column; gap: 32px">
@@ -652,7 +652,7 @@ footer .wrap{padding-bottom:88px !important}
 <!-- ================= صفحة المنتج ================= -->
 <sc-if value="{{isProduct}}" hint-placeholder-val="{{false}}">
 <section class="wrap sec" style="max-width: 1320px; margin: 0 auto; padding: 24px 32px 96px">
-<nav aria-label="مسار التصفح" class="crumbs"><button sc-camel-on-click="{{goHome}}">الرئيسية</button><span class="sep" aria-hidden="true">‹</span><button sc-camel-on-click="{{prod.goCat}}">{{prod.catLabel}}</button><span class="sep" aria-hidden="true">‹</span><span aria-current="page">{{prod.name}}</span></nav>
+<nav aria-label="مسار التصفح" class="crumbs"><button sc-camel-on-click="{{goHome}}">الرئيسية</button><span class="sep" aria-hidden="true"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M15 5l-7 7 7 7"></path></svg></span><button sc-camel-on-click="{{prod.goCat}}">{{prod.catLabel}}</button><span class="sep" aria-hidden="true"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M15 5l-7 7 7 7"></path></svg></span><span aria-current="page">{{prod.name}}</span></nav>
 <div style="display: flex; flex-wrap: wrap; gap: 48px; margin-top: 12px; align-items: flex-start">
 <div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 12px">
 <div class="zoom" style="width: 100%; aspect-ratio: 1 / 1; background: #F3F5F1; border-radius: 24px; overflow: hidden">
@@ -932,7 +932,7 @@ footer .wrap{padding-bottom:88px !important}
 <!-- ================= حسابي ================= -->
 <sc-if value="{{isAccount}}" hint-placeholder-val="{{false}}">
 <section class="wrap sec" style="max-width: 1100px; margin: 0 auto; padding: 48px 32px 96px; display: flex; flex-direction: column; gap: 28px">
-<nav aria-label="مسار التصفح" class="crumbs"><button sc-camel-on-click="{{goHome}}">الرئيسية</button><span class="sep" aria-hidden="true">‹</span><span aria-current="page">حسابي</span></nav>
+<nav aria-label="مسار التصفح" class="crumbs"><button sc-camel-on-click="{{goHome}}">الرئيسية</button><span class="sep" aria-hidden="true"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: block"><path d="M15 5l-7 7 7 7"></path></svg></span><span aria-current="page">حسابي</span></nav>
 <sc-if value="{{loggedOut}}" hint-placeholder-val="{{false}}">
 <div style="max-width: 560px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
 <h1 style="margin: 0; font-size: 48px; font-weight: 800; line-height: 1.25">حسابي</h1>
